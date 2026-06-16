@@ -1,0 +1,60 @@
+/* design-sync Tailwind v4 compile input.
+
+   Wraps the package's shipped stylesheet (which brings in @import "tailwindcss",
+   the @theme tokens, the @font-face rules, and the base/component layers) and
+   widens the content scan so that EVERY utility class used by:
+     - the library components (the bundle's own classes),
+     - the docs example pages (the source we port previews from), and
+     - the authored design-sync previews
+   is generated into the single compiled stylesheet that becomes cfg.cssEntry.
+
+   Compile with:
+     .ds-sync/node_modules/.bin/tailwindcss \
+       -i .design-sync/tw.input.css -o .design-sync/.cache/tw.compiled.css
+
+   (Run from packages/react. @source globs resolve relative to THIS file.) */
+
+@import "../src/styles/index.css";
+
+@source "../../../apps/docs/app/docs/components/**/*.tsx";
+@source "./previews/**/*.tsx";
+
+/* Safelist the common layout/spacing/sizing vocabulary so authored previews
+   (and parallel preview captures that don't recompile this file) always have
+   their layout glue available, independent of scan timing. Brand/visual
+   styling still comes from the DS's own utilities + .po-* classes above. */
+@source inline("{flex,grid,block,inline-flex,inline-block,hidden}");
+@source inline("flex-{row,col,wrap}");
+@source inline("grid-cols-{1,2,3,4,5,6}");
+@source inline("{items,justify,content}-{start,end,center,between,around,stretch}");
+@source inline("gap-{0,1,2,3,4,5,6,8,10,12}");
+@source inline("space-{x,y}-{1,2,3,4,5,6,8}");
+@source inline("{p,px,py,pt,pb,pl,pr}-{0,1,2,3,4,5,6,8,10}");
+@source inline("{m,mx,my,mt,mb,ml,mr}-{0,1,2,3,4,5,6,8,10,auto}");
+@source inline("text-{left,center,right}");
+@source inline("{w,h}-{4,6,8,10,12,16,20,24,32,40,full,fit,auto}");
+@source inline("{max-w,min-w}-{xs,sm,md,lg,xl,2xl,full}");
+
+/* Brand vocabulary — make the FULL pixelore palette/typography available as
+   utilities so the design agent can build new on-brand UIs (designs receive
+   only this precompiled CSS; an unscanned class would silently not apply). */
+@source inline("{bg,text,border}-po-{bg,bg-elevated,surface,fg,fg-muted,border,primary,primary-fg,primary-strong,secondary,secondary-fg,secondary-strong,accent,accent-fg,success,success-fg,warning,warning-fg,danger,danger-fg}");
+@source inline("font-{display,body,mono}");
+@source inline("shadow-{pixel,pixel-sm,pixel-lg,none}");
+@source inline("rounded-{none,pixel}");
+@source inline("border-{0,2,4}");
+@source inline("uppercase tracking-{wide,wider,widest}");
+@source inline("text-{xs,sm,base,lg,xl,2xl,3xl}");
+
+/* --- Static-render fix for the Dialog entrance animation ---
+   The shipped DialogContent uses `asChild` so its panel styling lands on a
+   motion/react `motion.div` whose `initial` state is `opacity:0` (animating to
+   1 via JS). claude.ai/design renders STATIC component states and the headless
+   preview capture snapshots before any animation frame runs — so an open dialog
+   panel would be invisible (only the overlay shows). Force the open dialog to
+   its resting, opaque state — the correct static representation of an open
+   dialog. (Beats the inline `opacity:0` via !important; only matches open
+   dialogs, so closed ones stay hidden.) */
+[role="dialog"][data-state="open"] {
+  opacity: 1 !important;
+}
