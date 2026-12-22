@@ -45,7 +45,9 @@ merchants, and hand-authored pixel-art sprites, all wired up.
 ```
 pixelore/
 ├── apps/
-│   └── docs/                  # Next.js 16 docs site
+│   ├── docs/                  # Next.js 16 docs site
+│   ├── planetarium/           # 8-bit planetarium with a guided tour of tonight's sky
+│   └── rpg-demo/              # Turn-based RPG demo
 ├── packages/
 │   ├── react/                 # @pixelore/react — the component library
 │   └── tailwind-preset/       # @pixelore/tailwind-preset — v3 & v4 presets

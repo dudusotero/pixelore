@@ -1,0 +1,33 @@
+{
+  "name": "@pixelore/planetarium",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An 8-bit planetarium with a guided tour of tonight's sky, built with the pixelore design system.",
+  "scripts": {
+    "dev": "vite --port 3050",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 3050",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist .turbo node_modules/.vite"
+  },
+  "dependencies": {
+    "@pixelore/react": "workspace:*",
+    "astronomy-engine": "^2.1.19",
+    "motion": "^12.38.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.12",
+    "vitest": "^4.1.6"
+  }
+}
